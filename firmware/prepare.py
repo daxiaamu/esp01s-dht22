@@ -50,7 +50,6 @@ def prepare(folder, release=False):
     credentials = folder / "secrets.yaml"
     if not credentials.exists():
         keys = dict(ha_key=base64.b64encode(secrets.token_bytes(32)).decode(),
-                    setup_password=secrets.token_urlsafe(12),
                     web_password=secrets.token_urlsafe(16))
         with credentials.open("x", encoding="utf8") as f:
             yaml.safe_dump(keys, f)

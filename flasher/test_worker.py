@@ -1,5 +1,6 @@
 """Exercise the complete offline workflow with a fake board, never open a USB port."""
-import sys, tempfile, unittest
+import base64, json, sys, tempfile, unittest
+from segno.helpers import make_wifi_data
 from pathlib import Path
 from unittest.mock import patch, Mock
 import worker as w
@@ -14,11 +15,32 @@ class FlashTests(unittest.TestCase):
         fw,ssid,name=provision(w.PACKAGE,MAC,a)
         self.assertTrue(ssid.endswith('E502') and name.endswith('e502'))
         self.assertIn(a["web"].encode(),fw)
-        self.assertIn(a["setup"].encode(),fw)
+        self.assertEqual(set(a),{"web","ha"})
+        self.assertIn(base64.b64decode(a["ha"]),fw)
         self.assertNotEqual(fw,provision(w.PACKAGE,MAC,b)[0])
         self.assertEqual(fw,provision(w.PACKAGE,MAC,a)[0])
         damaged=bytearray(fw);damaged[20000]^=1
         with self.assertRaises(ValueError):validate(damaged)
+
+    def test_open_ap_upgrade(self):
+        with tempfile.TemporaryDirectory() as td:
+            folder=Path(td)
+            keys=new_keys()
+            legacy=dict(keys,setup="obsolete-password")
+            cfg=folder/"keys.json"
+            cfg.write_text(json.dumps(legacy),encoding="utf8")
+            with patch.object(w,"make_wifi",wraps=w.make_wifi) as qr:
+                fw,ssid=w.setup_files(folder,MAC)
+            self.assertEqual(fw,provision(w.PACKAGE,MAC,keys)[0])
+            self.assertEqual(json.loads(cfg.read_text(encoding="utf8")),legacy)
+            self.assertNotIn(legacy["setup"].encode(),fw)
+            self.assertEqual(make_wifi_data(**qr.call_args.kwargs),f"WIFI:T:nopass;S:{ssid};;")
+            self.assertTrue((folder/"wifi.png").is_file())
+            guide=(folder/"连接说明.txt").read_text(encoding="utf-8-sig")
+            self.assertIn("无需密码",guide)
+            self.assertNotIn(legacy["setup"],guide)
+            self.assertIn(keys["web"],guide)
+            self.assertIn(keys["ha"],guide)
 
     def test_reject(self):
         for bad in ("id","chip","size"):

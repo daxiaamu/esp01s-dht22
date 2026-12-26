@@ -19,7 +19,6 @@ api:
 wifi:
   ap:
     ssid: @@ssid@@
-    password: !secret setup_password
   power_save_mode: none
 
 captive_portal:

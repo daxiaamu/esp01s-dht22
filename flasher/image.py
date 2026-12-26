@@ -49,7 +49,7 @@ def validate(raw):
     return spans
 
 def new_keys():
-    return dict(setup=secrets.token_urlsafe(12),web=secrets.token_urlsafe(16),
+    return dict(web=secrets.token_urlsafe(16),
                 ha=base64.b64encode(secrets.token_bytes(32)).decode())
 
 def provision(package,mac,keys):
@@ -59,10 +59,11 @@ def provision(package,mac,keys):
     need(hashlib.sha256(data).hexdigest()==meta["sha256"])
     spans=validate(data)
     fields=meta["fields"]
-    need(set(fields) in ({"ssid","node","web","setup","ha","friendly"},{"ssid","node","web","setup","ha"}))
+    need(set(fields) in ({"ssid","node","web","ha","friendly"},{"ssid","node","web","ha"}))
     need(len(mac)==6)
     suffix=mac.hex()[-4:].upper().encode()
-    values={"setup":keys["setup"].encode("ascii"),"web":keys["web"].encode("ascii"),
+    # Ignore v1.0.0's obsolete setup key without rewriting the user's keys.json.
+    values={"web":keys["web"].encode("ascii"),
             "ha":base64.b64decode(keys["ha"],validate=True)}
     occupied=set()
     for field,(start,size) in fields.items():

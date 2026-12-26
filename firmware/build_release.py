@@ -29,7 +29,7 @@ if "--package-only" not in sys.argv:
         (build/"package.ninja").write_bytes((py+"\n"+rule.replace(m[0],"--eboot eboot.elf")+"\nbuild firmware.bin: elf2bin firmware.elf\n").encode())
         sp.run(["ninja","-f","package.ninja","firmware.bin"],cwd=build,check=True)
 fw=(build/"firmware.bin").read_bytes()
-fields={"ssid":cfg["ssid"].encode(),"node":node.encode(),"setup":keys["setup_password"].encode(),
+fields={"ssid":cfg["ssid"].encode(),"node":node.encode(),
         "web":keys["web_password"].encode(),"ha":base64.b64decode(keys["ha_key"])}
 if cfg["ssid"][-4:] in cfg["friendly_name"]:
     fields["friendly"]=cfg["friendly_name"].encode()

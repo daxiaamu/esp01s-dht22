@@ -82,11 +82,12 @@ def setup_files(folder,mac):
             json.dump(new_keys(),f)
     keys=json.loads(cfg.read_text(encoding="utf-8"))
     fw,ssid,name=provision(PACKAGE,mac,keys)
-    make_wifi(ssid=ssid,password=keys["setup"],security="WPA").save(str(folder/"wifi.png"),scale=8,border=4)
+    make_wifi(ssid=ssid,password=None,security="nopass").save(str(folder/"wifi.png"),scale=8,border=4)
     (folder/"连接说明.txt").write_text(
         f"温湿度传感器   {ssid}\n请勿共享本目录的密钥、二维码和备份文件。\n\n"
-        f"配网热点  {ssid}\n热点密码  {keys['setup']}\n配网页面  http://192.168.4.1/\n"
-        "可用手机扫描同目录的 wifi.png。保持连接，选择家中 2.4 GHz 网络。\n"
+        f"配网热点  {ssid}（开放，直接连接，无需密码）\n配网页面  http://192.168.4.1/\n"
+        "也可扫描同目录的 wifi.png。若手机记住了旧热点，请先忽略该网络再连接。\n"
+        "请在可信环境中配网。保持连接，选择家中 2.4 GHz 网络，加密网络填写家庭 Wi-Fi 密码。\n"
         "若设备已联网，热点会自动关闭。\n\n"
         f"局域网面板  http://{name}.local/\n用户名  sensor\n网页密码  {keys['web']}\n"
         f"Home Assistant / ESPHome   {name}.local:6053\n加密密钥  {keys['ha']}\n"
