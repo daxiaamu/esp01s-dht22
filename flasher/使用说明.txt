@@ -1,4 +1,5 @@
 ESP-01S + DHT22  |  Windows 10 / 11 x64
+图文指南 https://github.com/daxiaamu/esp01s-dht22/blob/main/docs/guide.md
 
 一、连接下载器
 请把整个 ZIP 解压到本地目录。保留 runtime 和 drivers 两个文件夹，不能单独复制 EXE。

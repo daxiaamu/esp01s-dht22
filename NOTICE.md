@@ -3,7 +3,7 @@
 Copyright © 2026 daxiaamu
 
 - 本项目原创代码使用 GNU GPL 3.0（GPL-3.0-only），全文见根目录 LICENSE。对应版本源代码和构建脚本见 https://github.com/daxiaamu/esp01s-dht22/releases ，包括 firmware、flasher 目录。
-- 外壳示意图 docs/case.png 使用 CC BY-SA 4.0。署名请保留 daxiaamu、项目链接 https://github.com/daxiaamu/esp01s-dht22 和许可链接 https://creativecommons.org/licenses/by-sa/4.0/ ，并标明改动。外壳许可原文见源码包 enclosure/LICENSE.txt。
+- 外壳示意图（docs/case.png 及 docs/guide 下的 parts.png、interior.png、rear.png）使用 CC BY-SA 4.0。署名请保留 daxiaamu、项目链接 https://github.com/daxiaamu/esp01s-dht22 和许可链接 https://creativecommons.org/licenses/by-sa/4.0/ ，并标明改动。外壳许可原文见源码包 enclosure/LICENSE.txt。
 - 工具与现场设备的适配受 Flash 容量、接线、供电和驱动影响。请查看使用说明和测试范围。
 
 ## 依赖及来源
