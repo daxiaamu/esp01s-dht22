@@ -14,6 +14,11 @@ New-Item -ItemType Directory -Force $runtime,$drv | Out-Null
 Copy-Item -LiteralPath (Join-Path $DriverFolder 'CH341SER.EXE') -Destination $drv
 Copy-Item -LiteralPath "$PSScriptRoot/image.py","$PSScriptRoot/worker.py","$root/firmware/release-input/sensor.dat" -Destination $runtime
 Copy-Item -LiteralPath "$PSScriptRoot/使用说明.txt","$root/LICENSE","$root/NOTICE.md" -Destination $dist
+$photos=Join-Path $dist '选购对照图'
+New-Item -ItemType Directory -Path $photos | Out-Null
+foreach($name in 'esp01s.jpg','dht22.jpg','board-front.jpg','board-back.jpg'){
+    Copy-Item -LiteralPath "$root/docs/guide/$name" -Destination $photos
+}
 & $Python -X utf8 "$PSScriptRoot/runtime.py" $runtime
 if($LASTEXITCODE){throw 'Failed to assemble runtime.'}
 $exe=Join-Path (Resolve-Path $dist).Path '温湿度传感器刷写工具.exe'

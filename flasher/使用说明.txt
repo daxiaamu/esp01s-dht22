@@ -2,6 +2,8 @@ ESP-01S + DHT22  |  Windows 10 / 11 x64  |  v1.0.1
 图文指南 https://github.com/daxiaamu/esp01s-dht22/blob/v1.0.1/docs/guide.md
 
 一、连接下载器
+解压包内“选购对照图”含 esp01s.jpg（无线模块）、dht22.jpg（传感器底板）和本项目底板正反面实拍。
+请对照图文指南选购 ESP-01S（ESP8266EX、1 MB Flash、双排 2×4 针）和 ESP-01S DHT22 底板（GPIO2、双排 2×4 插座）。勿选 DHT11 或单独的三针探头。
 请把整个 ZIP 解压到本地目录。保留 runtime 和 drivers 两个文件夹，不能单独复制 EXE。
 拔掉下载器、断开温湿度底板电源，核对方向后把 ESP-01S 插到专用 USB 下载器上。
 下载器有 PROG / RUN 开关时，插入电脑之前拨到 PROG。关闭可能占用串口的软件。

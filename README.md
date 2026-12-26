@@ -8,11 +8,21 @@ ESP‑01S + DHT22 无线温湿度传感器。手机配网，局域网查看温�
 
 已经刷好固件？直接看[连接设备热点](docs/guide.md#step-3)、[手机配网与查看读数](docs/guide.md#step-4)、[接入 Home Assistant](docs/guide.md#step-5) 或[外壳装配](docs/guide.md#step-6)。
 
-<img src="docs/case.png" width="640" alt="温湿度传感器外壳和内部布局">
-
 [下载 Windows 刷写工具和驱动](https://github.com/daxiaamu/esp01s-dht22/releases/latest/download/esp01s-dht22-Windows-x64.zip) · [所有版本与校验文件](https://github.com/daxiaamu/esp01s-dht22/releases)
 
 > 首版已完成固件编译、Windows 离线自检和模拟刷写测试。尚未用真实模块验证本发布包的完整刷写流程。请核对模块类型和串口，保留原固件备份。
+
+## 购买前对照这两块板
+
+| ESP-01S Wi-Fi 模块 | ESP-01S DHT22 温湿度底板 |
+|:---:|:---:|
+| <img src="docs/guide/esp01s.jpg" width="295" alt="黑色 ESP-01S，板载天线，双排八针"> | <img src="docs/guide/dht22.jpg" width="295" alt="DHT22 底板，白色探头，黄色双排八孔插座，侧面 RST"> |
+| 搜 `ESP-01S ESP8266EX 1MB` | 搜 `ESP-01S DHT22 温湿度模块 带底板` |
+| 确认 **1 MB（8 Mbit）Flash** 和 **2×4 排针**。容量要看商品规格。 | 确认 **DHT22**、数据脚 **GPIO2**、**2×4 插座**。别选 DHT11 版、单独探头或三针小板。 |
+
+[本项目底板正面实拍](docs/guide/board-front.jpg) · [背面丝印实拍](docs/guide/board-back.jpg) · [对照图来源 Sunhokey](https://id.made-in-china.com/co_sunhokey/product_Esp8266-Esp-01-Esp-01s-Esp01-Dht22-Am2302-Digital-Temperature-Humidity-Sensor-WiFi-Module-Replace-Sht11-Sht15-High-Precision_onoygsihg.html)
+
+下单前确认套餐是否包含两块板。项目实物背面标有 `ESP-01S DHT22 V1.0`，正面有白色探头、黄色插座和侧边 RST 键。**USB 下载器另备**，只在刷写时使用。
 
 ## Windows 快速上手
 
@@ -33,11 +43,13 @@ ESP‑01S + DHT22 无线温湿度传感器。手机配网，局域网查看温�
 
 > 热点后缀为模块 MAC 末四位。开放热点上的配网页使用 HTTP，附近的人可能读取提交的家庭 Wi-Fi 密码或修改配网设置。请在可信环境中核对设备编号后配网。联网后热点自动关闭，失联时可能重新开启。
 
-## 3D 打印
+## 外壳与装配
+
+外壳模型计划在 MakerWorld 单独发布，GitHub 仅展示装配效果和步骤。
+
+<img src="docs/case.png" width="640" alt="温湿度传感器外壳和内部布局">
 
 [图解装配顺序、走线和背面螺丝位置](docs/guide.md#step-6)
-
-外壳模型计划在 MakerWorld 单独发布。
 
 ## 许可
 

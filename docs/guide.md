@@ -8,7 +8,17 @@
 
 <a id="step-1"></a>
 
-## 1　先认清三块板
+## 1　先确认两块模块和下载器
+
+| ESP-01S Wi-Fi 模块 | ESP-01S DHT22 温湿度底板 |
+|:---:|:---:|
+| <img src="guide/esp01s.jpg" width="295" alt="黑色 ESP-01S，板载天线，双排八针"> | <img src="guide/dht22.jpg" width="295" alt="DHT22 底板，白色探头，黄色双排八孔插座，侧面 RST"> |
+| 搜 `ESP-01S ESP8266EX 1MB` | 搜 `ESP-01S DHT22 温湿度模块 带底板` |
+| 确认 **1 MB（8 Mbit）Flash** 和 **2×4 排针**。容量要看商品规格。 | 确认 **DHT22**、数据脚 **GPIO2**、**2×4 插座**。别选 DHT11 版、单独探头或三针小板。 |
+
+[本项目底板正面实拍](guide/board-front.jpg) · [背面丝印实拍](guide/board-back.jpg) · [对照图来源 Sunhokey](https://id.made-in-china.com/co_sunhokey/product_Esp8266-Esp-01-Esp-01s-Esp01-Dht22-Am2302-Digital-Temperature-Humidity-Sensor-WiFi-Module-Replace-Sht11-Sht15-High-Precision_onoygsihg.html)
+
+下单前确认套餐是否包含两块板。项目实物背面标有 `ESP-01S DHT22 V1.0`，正面有白色探头、黄色插座和侧边 RST 键。**USB 下载器另备**，只在刷写时使用。
 
 同一块 ESP-01S 要用两次。先插在 USB 下载器上刷写，完成后断电，再移到 DHT22 底板上采集温湿度。
 
@@ -92,13 +102,13 @@
 
 ## 6　固定两块板，留出走线空间
 
-外壳适配 23 × 34 mm 蓝色底板。准备 10 颗 M2×10 平底盘头自攻螺丝、10 cm 双排 2×4 杜邦公对母延长线和双面胶。
+外壳模型计划在 MakerWorld 单独发布。以下装配示意适配 23 × 34 mm 蓝色底板。准备 10 颗 M2×10 平底盘头自攻螺丝、10 cm 双排 2×4 杜邦公对母延长线和双面胶。
 
 <img src="guide/parts.png" width="322" alt="四个打印件"> <img src="guide/interior.png" width="204" alt="板槽与线束位置"> <img src="guide/rear.png" width="204" alt="上盖背面沉孔">
 
 *从左至右为四个打印件、理线后的内部、背面四颗螺丝。线色仅供示意。*
 
-1. **打印与试装**　外壳模型计划在 MakerWorld 单独发布。取得模型后按原方向、100% 比例打印。可用 PETG、0.4 mm 喷嘴、0.20 mm 层高和 4 道墙。先断电，记下直插时的针脚对应关系。
+1. **打印与试装**　按原方向、100% 比例打印。可用 PETG、0.4 mm 喷嘴、0.20 mm 层高和 4 道墙。先断电，记下直插时的针脚对应关系。
 2. **面框 4 颗，压条 2 颗**　白色探头朝下穿出面框，RST 朝右，用 4 颗螺丝固定蓝板。公头接底板，母头接 ESP-01S，逐脚核对方向。天线在左，排针在右朝下，板边坐进托槽。压条平面朝外，用 2 颗螺丝固定。
 3. **背面 4 颗，最后贴胶**　电源线从右侧引出，余线绕成宽弧，避开螺柱。先用手轻合，贴平后从底壳背面对角拧入 4 颗。确认供电、读数和 RST 正常，再贴双面胶，保持两侧风口畅通。
 

@@ -10,6 +10,8 @@ Copyright © 2026 daxiaamu
 
 本项目的许可不改变第三方组件各自的许可。
 
+- 选购对照图 docs/guide/esp01s.jpg 和 docs/guide/dht22.jpg 取自 [Sunhokey 产品图集](https://id.made-in-china.com/co_sunhokey/product_Esp8266-Esp-01-Esp-01s-Esp01-Dht22-Am2302-Digital-Temperature-Humidity-Sensor-WiFi-Module-Replace-Sht11-Sht15-High-Precision_onoygsihg.html)，仅供辨认模块，版权归原权利人所有，不适用本项目代码或外壳示意图许可。board-front.jpg 与 board-back.jpg 为本项目底板实拍。
+
 - 固件基于 ESPHome 2026.12.2，https://github.com/esphome/esphome/tree/2026.12.2 。构建时在本地复制并修改配网组件，不覆盖原安装。使用 ESP8266 Arduino Core，https://github.com/esp8266/Arduino 。
 - Windows 包附 CPython 3.12.10（runtime/LICENSE.txt），https://www.python.org/downloads/release/python-31210/ 。所附 Python 库及具体版本列于 runtime/packages.json，各包元数据和许可位于 runtime/lib。源代码可在 https://pypi.org/ 对应项目版本的 Download files 下获取。
 - esptool 5.7.0，GPL-2.0-or-later，https://github.com/espressif/esptool/tree/v5.7.0 。Windows 包包含其 Python 源码和 ESP8266 下载组件。其他直接依赖包括 pySerial 3.5、Segno 1.6.6。
