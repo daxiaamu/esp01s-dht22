@@ -1,0 +1,6 @@
+# 初始化时把 {id} 替换成每块设备独立的四位编号，之后可编辑 local/settings.yaml。
+badge: "DHT22"
+title: "温湿度传感器"
+ssid: "DHT22-{id}"
+node_name: "dht22-{id}"
+friendly_name: "温湿度传感器 {id}"

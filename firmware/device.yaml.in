@@ -1,0 +1,81 @@
+esphome:
+  name: @@node_name@@
+  friendly_name: @@friendly_name@@
+  compile_process_limit: 4
+
+esp8266:
+  board: esp01_1m
+  board_flash_mode: dout
+  early_pin_init: false
+
+logger:
+  level: INFO
+
+api:
+  encryption:
+    key: !secret ha_key
+  reboot_timeout: 0s
+
+wifi:
+  ap:
+    ssid: @@ssid@@
+    password: !secret setup_password
+  power_save_mode: none
+
+captive_portal:
+
+web_server:
+  port: 80
+  version: 2
+  local: true
+  ota: false
+  auth:
+    type: digest
+    username: sensor
+    password: !secret web_password
+
+time:
+  - platform: homeassistant
+    id: ha_clock
+    timezone: Asia/Shanghai
+
+text_sensor:
+  - platform: template
+    name: Last Sample
+    id: last_sample
+    icon: mdi:clock-check-outline
+    update_interval: never
+
+sensor:
+  - platform: dht
+    pin: GPIO2
+    model: DHT22
+    update_interval: 15s
+    temperature:
+      id: room_temperature
+      name: Temperature
+      accuracy_decimals: 1
+      filters:
+        - timeout: 60s
+    humidity:
+      name: Humidity
+      accuracy_decimals: 1
+      # DHT publishes temperature then humidity for the same validated frame.
+      # Use raw data so the timeout filter cannot generate timestamps.
+      on_raw_value:
+        then:
+          - lambda: |-
+              const float t = id(room_temperature).get_raw_state();
+              if (!std::isfinite(t) || !std::isfinite(x) ||
+                  t < -40.0f || t > 80.0f || x < 0.0f || x > 100.0f) return;
+              auto stamp = id(ha_clock).now();
+              if (!stamp.is_valid()) return;
+              id(last_sample).publish_state(stamp.strftime("%Y-%m-%d %H:%M:%S"));
+      filters:
+        - timeout: 60s
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [captive_portal]

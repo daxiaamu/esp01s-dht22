@@ -1,0 +1,19 @@
+firmware/local/
+**/.esphome/
+**/__pycache__/
+.venv/
+node_modules/
+**/secrets.yaml
+*.bin
+*.elf
+*.log
+firmware/*.png
+
+firmware/release-input/
+dist/
+
+# Printable files are distributed separately on MakerWorld.
+*.stl
+*.3mf
+*.step
+*.stp

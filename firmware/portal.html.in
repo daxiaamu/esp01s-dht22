@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>连接 Wi-Fi · @@badge@@ @@title@@</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#132e31;font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--teal:#006e67;--muted:#586e71;--edge:#d9e3e1}
+main{max-width:488px;margin:auto;padding:26px 20px 34px}h1,h2,p{margin:0}h1{font-size:31px;letter-spacing:-1px;margin:7px 0 3px;font-weight:750}h2{font-size:17px}small,.note,footer{color:var(--muted);font-size:13px}
+.row,button,header,.name{display:flex;align-items:center}header,.row{justify-content:space-between}header{position:relative;min-height:132px}header>div{z-index:1}.name{font-weight:650;font-size:13px;color:var(--teal);gap:7px}.name b{background:#103f40;color:#fff;padding:1px 6px;border-radius:5px;font-size:12px;letter-spacing:.6px}
+.art{width:132px;position:absolute;right:-7px;top:-8px;transform:rotate(10deg)}button,input{font:inherit;color:inherit;border:0;background:none;margin:0}button{padding:0;cursor:pointer;justify-content:center;gap:7px;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d7850a;outline-offset:2px}
+button svg,.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}.row{margin:12px 0 7px}.link{color:var(--teal);font-size:14px;font-weight:600;min-height:40px}.link svg{width:17px}.card,.field,details{background:white;border-radius:17px;border:1px solid var(--edge);box-shadow:0 3px 7px #0f364005}#nets{max-height:240px;overflow:auto;border-radius:16px 16px 0 0}#nets:empty{display:none}
+.net{padding:0 16px;width:100%;min-height:56px;gap:12px;justify-content:flex-start;text-align:left}.net+.net,#manual{border-top:1px solid #e9efee}.net span{flex:1;overflow-wrap:anywhere;font-weight:550}.net svg{color:#415b5e}.net .lock{width:16px;color:#64787a}.net[aria-pressed=true],#manual[aria-pressed=true]{background:#e3f5f1;color:#006760}.net[aria-pressed=true] svg{color:var(--teal)}.net:focus-visible{outline-offset:-3px}
+#manual{border-radius:0 0 16px 16px;color:var(--teal);font-size:14px;min-height:50px}#empty{padding:22px 16px;text-align:center}label{display:block;font-weight:600;margin:19px 0 8px}input{font-size:16px;width:100%;min-width:0;padding:14px 15px;border-radius:14px}input:focus-visible{outline:none}.field{display:flex;border-radius:14px}.field:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px #006e6715}
+#eye{width:52px;flex:none;color:var(--muted)}#eye[aria-pressed=false] path:last-child{display:none}.primary{border-radius:14px;font-size:16px;font-weight:650;background:#006e67;color:white;min-height:54px;width:100%;margin:20px 0 10px}.primary:disabled{background:#dce6e4;color:#536c69}.primary svg{width:19px}.note,footer{text-align:center}#error{color:#ac301b;margin-top:10px;font-size:14px}#error:empty{margin:0}#done{padding:25px 20px;text-align:center;margin-top:20px}#done p{margin:10px 0;overflow-wrap:anywhere}#done svg{color:var(--teal);width:40px;height:40px}#done button{margin:auto}
+[hidden]{display:none!important}footer{margin-top:29px;font-size:12px}details{margin-top:12px;text-align:left;padding:12px 16px;font-size:13px;color:var(--muted);box-shadow:none;background:transparent;border-radius:12px}summary{cursor:pointer}details input{padding:12px 0;font-size:13px}details button{font-weight:600;color:var(--teal);min-height:36px}
+@media(max-width:365px){main{padding:15px 14px}.art{width:102px;top:5px}h1{font-size:27px}header{min-height:118px}.net{min-height:51px}}
+@media(max-height:720px){main{padding-top:14px}#nets{max-height:168px}header{min-height:112px}.art{width:105px;top:0}.row{margin-top:6px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</defs></svg>
+<main>
+<header><div><div class="name"><b>@@badge@@</b>@@title@@</div><h1>连接 Wi-Fi</h1><p class="note" style="text-align:left">请选择 2.4 GHz 无线网络</p></div>
+<svg class="art" viewBox="0 0 134 152" aria-hidden="true">
+<defs><linearGradient id="body"><stop stop-color="#fff"/><stop offset="1" stop-color="#f4f7f5"/></linearGradient>
+<pattern id="holes" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="2.6" height="2.7" rx=".65" fill="#496266"/></pattern></defs>
+<circle cx="69" cy="81" r="59" fill="#d5ece5"/><path d="M8 93q60 20 120-20M21 45q42 14 95-3M27 120q51 6 88-17" stroke="#b0dcd0" fill="none"/>
+<g fill="none" stroke="#008877" stroke-linecap="round" stroke-width="4"><path d="M48 14q18-15 36 0M55 21q11-9 22 0M63 28q3-3 6 0"/></g>
+<rect x="48" y="43" width="55" height="99" rx="10" fill="#143e3e" opacity=".13"/>
+<rect x="42" y="39" width="56" height="98" rx="9" fill="#075653"/><rect x="39" y="36" width="53" height="98" rx="9" fill="#13857d"/>
+<path d="M45 36h44q10 0 10 10v51H39V43q0-7 6-7" fill="#bdceca"/><path d="M45 35h39q8 0 8 8v50H37V43q0-8 8-8" fill="url(#body)" stroke="#d1deda"/>
+<path d="M61 44l4-4 4 4" stroke="#c5d5d1" fill="none" stroke-width="2"/>
+<path d="M49 52h31m-31 6h31m-31 6h31m-31 6h31m-31 6h31m-31 6h31" stroke="#25474a" stroke-linecap="round" stroke-width="3.2"/>
+<rect x="50" y="96" width="25" height="34" rx="4" fill="#075653"/><rect x="49" y="95" width="24" height="33" rx="3" fill="#fff"/><path fill="url(#holes)" d="M50 99h21v24H50z"/><circle cx="82" cy="104" r="3" fill="#ffcb54"/>
+</svg></header>
+<form id="join" method="post" action="/wifisave" autocomplete="off">
+<div class="row"><h2>附近的网络</h2><button type="button" class="link" id="refresh"><svg viewBox="0 0 24 24"><path d="M20 9a8.4 8.4 0 1 0-.4 7M20 3v6h-6"/></svg>刷新</button></div>
+<div class="card"><p id="empty" class="note" role="status">正在读取网络列表…</p><div id="nets"></div>
+<button class="net" type="button" id="manual" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>手动输入网络名称</span></button></div>
+<div id="custom" hidden><label for="ssid">网络名称</label><div class="field"><input name="ssid" id="ssid" maxlength="32" placeholder="输入完整的 Wi-Fi 名称" autocapitalize="none" spellcheck="false"></div></div>
+<div id="password"><label for="psk">Wi-Fi 密码</label><div class="field"><input name="psk" type="password" autocomplete="new-password" id="psk" placeholder="输入所选网络的密码" maxlength="64" autocapitalize="none" spellcheck="false"><button type="button" id="eye" aria-label="显示密码" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg></button></div></div>
+<p id="error" role="alert"></p>
+<button class="primary" id="connect" disabled>保存并连接<svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+<p class="note" id="hint">连接成功后，配网热点会自动关闭</p>
+</form>
+<section id="done" class="card" hidden role="status"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><h2>设置已保存</h2><p>正在连接 <strong id="chosen"></strong></p><p class="note">热点关闭后，请将手机切回家庭 Wi-Fi。<br>若热点仍在，可重新检查网络名称和密码。</p><button class="link" id="again">重新配置</button></section>
+<footer>配网热点 · <b>@@ssid@@</b></footer>
+<details><summary>高级选项 · 更新固件</summary><form action="/update" method="post" enctype="multipart/form-data"><input type="file" aria-label="固件文件" name="update" accept=".bin" required><button>上传并更新</button></form></details>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)}, list=$('nets'), manual=$('manual'), name=$('ssid'), pass=$('psk'), save=$('connect'), mode='', locked=true, busy=false;
+function msg(s){$('error').textContent=s}
+function ready(){save.disabled=busy||!mode||!name.value||(mode==='scan'&&locked&&!pass.value)}
+function pressed(el,b){el.setAttribute('aria-pressed',b?'true':'false')}
+function mask(on){pass.type=on?'password':'text';pressed($('eye'),!on);$('eye').setAttribute('aria-label',on?'显示密码':'隐藏密码')}
+$('eye').onclick=function(){mask(pass.type==='text')};
+function pick(b,n,key){
+ if(busy)return;
+ var custom=b===manual;
+ if(mode!==(custom?'manual':'scan')||n!==name.value||key!==locked){pass.value='';mask(true)}
+ mode=custom?'manual':'scan';locked=key;name.value=n;
+ $('custom').hidden=!custom;pressed(manual,custom);$('password').hidden=!key;
+ pass.placeholder=custom?'开放网络可留空':'输入所选网络的密码';
+ $('hint').textContent=key?'连接成功后，配网热点会自动关闭':'这是开放网络，无需密码';
+ for(var i=0;i<list.children.length;i++)pressed(list.children[i],list.children[i]===b);
+ msg('');ready();
+ if(custom)name.focus();
+}
+manual.onclick=function(){pick(manual,mode==='manual'?name.value:'',true)};
+pass.oninput=name.oninput=function(){msg('');ready()};
+function draw(aps){
+ list.textContent='';var seen=Object.create(null),found=false;
+ aps.filter(function(a){return a&&typeof a.ssid==='string'&&a.ssid.length}).sort(function(a,b){return b.rssi-a.rssi}).forEach(function(a){
+  if(seen[a.ssid])return;seen[a.ssid]=true;
+  var b=document.createElement('button'),key=!!Number(a.lock),v=a.rssi>=-60?3:a.rssi>=-75?2:1;
+  b.className='net';b.type='button';
+  b.innerHTML='<svg viewBox="0 0 24 24"><path opacity="'+(v>2?1:.2)+'" d="M2 8q10-9 20 0"/><path opacity="'+(v>1?1:.2)+'" d="M5.5 12q6.5-6 13 0"/><path d="M9 16q3-3 6 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg><span></span>'+(key?'<svg class="lock" aria-label="加密"><use href="#lock"/></svg>':'<small>开放</small>');
+  b.querySelector('span').textContent=a.ssid;
+  var same=mode==='scan'&&name.value===a.ssid&&key===locked;
+  if(same)found=true;pressed(b,same);b.onclick=function(){pick(b,a.ssid,key)};
+  list.appendChild(b);
+ });
+ if(mode==='scan'&&!found){mode='';name.value='';pass.value='';mask(true);$('password').hidden=false;ready();msg('该网络已不在列表中，请重新选择。')}
+ $('empty').hidden=!!list.children.length;$('empty').textContent='暂未发现网络，可刷新或手动输入';
+}
+function request(url,body,ok,fail){
+ var x=new XMLHttpRequest();x.open(body?'POST':'GET',url);x.timeout=9000;
+ x.onload=function(){if(x.status===200)ok(x.responseText);else fail()};
+ x.ontimeout=x.onerror=fail;
+ if(body){x.setRequestHeader('Content-Type','application/x-www-form-urlencoded');x.setRequestHeader('X-Setup','1')}
+ x.send(body);
+}
+function refresh(){
+ if(busy)return;
+ var b=$('refresh');b.disabled=true;
+ $('empty').hidden=false;$('empty').textContent='正在读取网络列表…';
+ function fail(){b.disabled=false;$('empty').textContent='读取失败，请检查热点连接或手动输入'}
+ request('/config.json',null,function(t){b.disabled=false;try{var a=JSON.parse(t).aps;if(!Array.isArray(a))throw Error();draw(a)}catch(e){fail()}},fail);
+}
+$('refresh').onclick=refresh;
+function bytes(s){return encodeURIComponent(s).replace(/%../g,'x').length}
+$('join').onsubmit=function(e){
+ e.preventDefault();if(busy||save.disabled)return;
+ var n=name.value,p=locked?pass.value:'';
+ if(bytes(n)>32)return msg('网络名称不能超过 32 个字节');
+ if(p&&((bytes(p)<8||bytes(p)>63)&&!/^[a-f0-9]{64}$/i.test(p)))return msg('请输入 8 至 63 字节的密码，或 64 位十六进制密钥');
+ busy=true;ready();msg('');mask(true);name.readOnly=pass.readOnly=true;
+ $('hint').textContent='正在向传感器发送设置…';
+ function finish(){busy=false;name.readOnly=pass.readOnly=false;$('hint').textContent='连接成功后，配网热点会自动关闭';ready()}
+ function fail(){finish();msg('未收到确认。请检查手机是否仍连着传感器热点，再重试。')}
+ request('/wifisave','ssid='+encodeURIComponent(n)+'&psk='+encodeURIComponent(p),function(t){
+  if(t!=='Saved. Connecting...')return fail();
+  pass.value='';finish();$('join').hidden=true;$('done').hidden=false;$('chosen').textContent=n;
+ },fail);
+};
+$('again').onclick=function(){$('done').hidden=true;$('join').hidden=false;refresh()};
+refresh();
+})();
+</script></body></html>
