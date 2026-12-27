@@ -1,5 +1,5 @@
 """Exercise the complete offline workflow with a fake board, never open a USB port."""
-import base64, json, sys, tempfile, unittest
+import base64, hashlib, json, sys, tempfile, unittest
 from segno.helpers import make_wifi_data
 from pathlib import Path
 from unittest.mock import patch, Mock
@@ -55,27 +55,58 @@ class FlashTests(unittest.TestCase):
                 serial.return_value.close.assert_called_once()
 
     def test_steps(self):
-        for case in ("normal","short","unplugged","invalid"):
-            with tempfile.TemporaryDirectory() as td,patch.object(w,"emit") as log,patch.object(w.esptool,"write_flash") as write,patch.object(w.esptool,"verify_flash") as verify:
-                folder=Path(td)
-                stub=Mock()
-                fw,ssid=w.setup_files(folder,MAC)
-                old=b'X'*(w.SIZE-1 if case=="short" else w.SIZE)
-                stub.read_flash.side_effect=[old,fw[:4096]]
-                if case=="unplugged":write.side_effect=OSError()
-                if case=="invalid":verify.side_effect=ValueError()
-                if case=="normal":
-                    w.perform(stub,MAC,folder)
-                    log.assert_called_with("DONE",ssid,MAC.hex())
-                    self.assertEqual(next(folder.glob("backup-*.bin")).read_bytes(),old)
-                    self.assertEqual(write.call_args.args[1],[(0,fw)])
-                    self.assertEqual(verify.call_args.args[1],[(0,fw)])
-                    stub.hard_reset.assert_called_once()
-                    self.assertTrue((folder/"wifi.png").exists())
-                else:
-                    with self.assertRaises((ValueError,OSError)):w.perform(stub,MAC,folder)
-                    if case=="short":write.assert_not_called()
-                    if case=="unplugged":verify.assert_not_called()
-                    self.assertNotIn("DONE",[x.args[0] for x in log.call_args_list])
-                    stub.hard_reset.assert_not_called()
+        for case in ("normal","short","disk","badbackup","erase_error","dirty","unplugged","invalid","badboot","tail"):
+            with self.subTest(case=case),tempfile.TemporaryDirectory() as td:
+                self.exercise(Path(td),case)
+
+    def exercise(self,folder,case):
+        fw,ssid=w.setup_files(folder,MAC)
+        keys=(folder/"keys.json").read_bytes()
+        stub=Mock(CHIP_NAME="ESP8266",IS_STUB=True)
+        memory=bytearray(b"X"*w.SIZE)
+        memory[:len(fw)]=fw  # reinstalling the very same version must also erase
+        memory[0xfb000:0xfb008]=b"testwifi"
+        old=bytes(memory)
+        def read(offset,size,*args):
+            if case=="short" and size==w.SIZE:return old[:-1]
+            if case=="badboot" and size==4096:return bytes(size)
+            return bytes(memory[offset:offset+size])
+        def digest(offset,size):
+            if case=="badbackup":return "0"*32
+            return hashlib.md5(memory[offset:offset+size],usedforsecurity=False).hexdigest()
+        def erase():
+            self.assertEqual(next(folder.glob("backup-*.bin")).read_bytes(),old)
+            if case=="erase_error":raise OSError()
+            memory[:]=b"\xff"*w.SIZE
+            if case=="dirty":memory[0xfb000]=0
+        def program(chip,images,**kwargs):
+            self.assertIs(chip,stub)
+            self.assertEqual(images,[(0,fw)])
+            self.assertEqual(memory,b"\xff"*w.SIZE)
+            if case=="unplugged":raise OSError()
+            memory[:len(fw)]=fw
+            if case=="tail":memory[-1]=0
+        stub.read_flash.side_effect=read
+        stub.flash_md5sum.side_effect=digest
+        stub.erase_flash.side_effect=erase
+        with patch.object(w,"emit") as log,patch.object(w.esptool,"write_flash",side_effect=program) as write,patch.object(w.esptool,"verify_flash") as verify,patch.object(w.os,"fsync",side_effect=OSError() if case=="disk" else None):
+            if case=="invalid":verify.side_effect=ValueError()
+            if case=="normal":
+                w.perform(stub,MAC,folder)
+                log.assert_called_with("DONE",ssid,MAC.hex())
+                stub.erase_flash.assert_called_once()
+                write.assert_called_once()
+                verify.assert_called_once_with(stub,[(0,fw)],flash_size="keep")
+                self.assertEqual(memory,fw+b"\xff"*(w.SIZE-len(fw)))
+                stub.hard_reset.assert_called_once()
+            else:
+                with self.assertRaises((ValueError,OSError)):w.perform(stub,MAC,folder)
+                if case in ("short","disk","badbackup"):
+                    stub.erase_flash.assert_not_called()
+                    self.assertEqual(memory,old)
+                if case in ("short","disk","badbackup","erase_error","dirty"):write.assert_not_called()
+                if case=="unplugged":verify.assert_not_called()
+                self.assertNotIn("DONE",[x.args[0] for x in log.call_args_list])
+                stub.hard_reset.assert_not_called()
+        self.assertEqual((folder/"keys.json").read_bytes(),keys)
 if __name__=="__main__":unittest.main()

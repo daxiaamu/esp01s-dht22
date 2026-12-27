@@ -4,13 +4,13 @@ ESP‑01S + DHT22 无线温湿度传感器。手机配网，局域网查看温�
 
 **[第一次使用，跟着图文指南走](docs/guide.md)** · [常见问题](docs/guide.md#step-7)
 
-**v1.0.1 配网热点免密。** 手机直接连接 `DHT22-XXXX`，也可扫新版 `wifi.png`。选中家里的加密 Wi-Fi 后，再输入家庭 Wi-Fi 密码。局域网网页密码和 Home Assistant 加密密钥继续使用。
+**v1.0.2 每次通过 Windows 工具刷写都要重新配网。** 工具先备份并校验，再擦除整片 Flash，清掉旧固件、Wi-Fi 设置和其他设备数据。手机直接连接免密热点 `DHT22-XXXX`，也可扫新版 `wifi.png`。选中家里的加密 Wi-Fi 后，再输入家庭 Wi-Fi 密码。局域网网页密码和 Home Assistant 加密密钥继续使用。
 
 已经刷好固件？直接看[连接设备热点](docs/guide.md#step-3)、[手机配网与查看读数](docs/guide.md#step-4)、[接入 Home Assistant](docs/guide.md#step-5) 或[外壳装配](docs/guide.md#step-6)。
 
 [下载 Windows 刷写工具和驱动](https://github.com/daxiaamu/esp01s-dht22/releases/latest/download/esp01s-dht22-Windows-x64.zip) · [所有版本与校验文件](https://github.com/daxiaamu/esp01s-dht22/releases)
 
-> 首版已完成固件编译、Windows 离线自检和模拟刷写测试。尚未用真实模块验证本发布包的完整刷写流程。请核对模块类型和串口，保留原固件备份。
+> 本版沿用 v1.0.1 固件，更新了 Windows 刷写流程。已完成离线自检和模拟刷写测试。尚未用真实模块验证本发布包的完整刷写流程。请核对模块类型和串口，保留原固件备份。
 
 ## 购买前对照这两块板
 
@@ -39,7 +39,7 @@ ESP‑01S + DHT22 无线温湿度传感器。手机配网，局域网查看温�
 
 *图中串口和网络均为示例。配网成功后，手机切回家庭 Wi-Fi，打开「连接说明.txt」里的局域网面板。用户名为 `sensor`，密码使用同一份文件里的「网页密码」。*
 
-**从 v1.0.0 升级**　用新版工具重刷同一模块。保留 `%LOCALAPPDATA%\esp01s-dht22` 下的原设备资料，在同一 Windows 账户下重刷会复用网页密码和 HA 密钥。若手机仍要求输入热点密码，先忽略旧网络再重新连接。详见[使用说明](flasher/使用说明.txt)。
+**电脑上的资料会保留。** 请妥善保存 `%LOCALAPPDATA%\esp01s-dht22` 下的原设备资料，在同一 Windows 账户下重刷会复用网页密码和 HA 密钥。若手机仍要求输入热点密码，先忽略旧网络再重新连接。详见[使用说明](flasher/使用说明.txt)。
 
 > 热点后缀为模块 MAC 末四位。开放热点上的配网页使用 HTTP，附近的人可能读取提交的家庭 Wi-Fi 密码或修改配网设置。请在可信环境中核对设备编号后配网。联网后热点自动关闭，失联时可能重新开启。
 

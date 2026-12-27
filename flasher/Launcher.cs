@@ -54,13 +54,13 @@ class SensorFlash : Form {
         Controls.Add(b);return b;
     }
     SensorFlash(bool preview=false) {
-        Text="温湿度传感器 · 固件刷写"; FormBorderStyle=FormBorderStyle.FixedSingle;
+        Text="温湿度传感器 · 固件刷写 v1.0.2"; FormBorderStyle=FormBorderStyle.FixedSingle;
         MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
         Font=new Font("Microsoft YaHei UI",10); BackColor=Color.FromArgb(244,248,247);
         ClientSize=new Size(494,501);
         Line("ESP-01S   /   DHT22                                     1 MB · DOUT",18,25,10,true).ForeColor=Teal;
         Line("温湿度传感器刷写工具",49,42,19,true);
-        Line("断电后将 ESP-01S 装入 USB 下载器，切到下载模式，\n再插入电脑。写入期间请勿拔出。",100,54,10,false);
+        Line("断电装入 ESP-01S，切到下载模式后接入电脑。\n每次刷写都会清空设备数据，完成后需重新配网。",100,54,10,false);
         Line("选择下载器",168,24,10,true);
         ports.DropDownStyle=ComboBoxStyle.DropDownList; ports.Font=new Font("Microsoft YaHei UI",12);
         ports.SetBounds(28,200,338,35); Controls.Add(ports);
@@ -77,7 +77,7 @@ class SensorFlash : Form {
             if(busy||ports.SelectedIndex<0)return;
             string port=ports.Text.Split(' ')[0];
             if(!Regex.IsMatch(port,@"^COM\d+$"))return;
-            if(MessageBox.Show("将备份 "+port+" 上的 1 MB ESP8266EX，并覆盖其原固件。\n请确认这是目标 ESP-01S 下载器。","确认刷写",MessageBoxButtons.OKCancel,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.OK)return;
+            if(MessageBox.Show("目标为 "+port+" 上的 ESP8266EX（1 MB）。\n\n备份校验通过后，将擦除整片 Flash，包括旧固件、Wi-Fi 设置和其他设备数据，再写入新固件。\n\n电脑上的设备资料会保留。完成后需要重新配网。\n确认继续吗？","确认全片擦除并刷写",MessageBoxButtons.OKCancel,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.OK)return;
             finished=false;bar.Value=0;SetBusy(true);state.Text="正在准备…";
             ThreadPool.QueueUserWorkItem(delegate {
                 try {
@@ -87,7 +87,7 @@ class SensorFlash : Form {
                             if(a.Length>=3&&a[0]=="STEP"){bar.Value=int.Parse(a[1]);state.Text=a[2];}
                             if(a.Length>=3&&a[0]=="DONE"&&Regex.IsMatch(a[2],"^[0-9a-f]{12}$")){
                                 record=Path.Combine(Data,a[2]);bar.Value=100;finished=true;
-                                state.Text="刷写校验通过　"+a[1]+"\n断电后移回底板。点击「打开设备资料」查看配网二维码。";
+                                state.Text="刷写校验通过　"+a[1]+"\n断电移回底板再供电，手机连接上方免密热点配网。";
                             }
                             if(a.Length>=2&&a[0]=="ERROR"){finished=true;state.Text=a[1];}
                         });
@@ -134,7 +134,7 @@ class SensorFlash : Form {
                     if(options.Count==1)ports.SelectedIndex=0;
                     state.Text=exit!=0?"运行文件不完整，请先解压整个 ZIP。":
                       options.Count==0?"未找到兼容下载器。插入后点「刷新」。\nCH340 / CH341 用户可在下方安装驱动。":
-                      options.Count==1?"已选择唯一的下载器。将先核对芯片和容量，\n备份完成后再写入。":"发现多个下载器，请核对并选择目标串口。";
+                      options.Count==1?"已选择唯一的下载器，请确认串口。\n备份校验通过后，将全片擦除再写入。":"发现多个下载器，请核对并选择目标串口。";
                     SetBusy(false);
                 });
             }catch(Exception e){Fail(e.Message);}

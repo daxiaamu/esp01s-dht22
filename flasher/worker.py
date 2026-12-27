@@ -1,5 +1,5 @@
 """USB worker for the Windows release. The GUI starts one operation per process."""
-import contextlib, datetime, io, json, os, re, sys, time
+import contextlib, datetime, hashlib, io, json, os, re, sys, time
 from pathlib import Path
 import serial
 from serial.tools.list_ports import comports
@@ -88,11 +88,15 @@ def setup_files(folder,mac):
         f"配网热点  {ssid}（开放，直接连接，无需密码）\n配网页面  http://192.168.4.1/\n"
         "也可扫描同目录的 wifi.png。若手机记住了旧热点，请先忽略该网络再连接。\n"
         "请在可信环境中配网。保持连接，选择家中 2.4 GHz 网络，加密网络填写家庭 Wi-Fi 密码。\n"
-        "若设备已联网，热点会自动关闭。\n\n"
+        "每次使用本工具刷入都会清空旧配网信息。重新联网后热点自动关闭。\n\n"
         f"局域网面板  http://{name}.local/\n用户名  sensor\n网页密码  {keys['web']}\n"
         f"Home Assistant / ESPHome   {name}.local:6053\n加密密钥  {keys['ha']}\n"
         "若 .local 无法解析，请在路由器中查找设备 IP。\n",encoding="utf-8-sig")
     return fw,ssid
+
+def matches_flash(stub,offset,data):
+    # ESP8266 stub's built-in transfer checksum, not a security signature.
+    return stub.flash_md5sum(offset,len(data)).lower()==hashlib.md5(data,usedforsecurity=False).hexdigest()
 
 def perform(stub,mac,folder):
     fw,ssid=setup_files(folder,mac)
@@ -109,12 +113,27 @@ def perform(stub,mac,folder):
         os.fsync(f.fileno())
     if backup.read_bytes()!=data:
         raise ValueError("备份保存失败，未写入。")
-    emit("STEP",55,"备份完成，正在写入固件，请勿拔出…")
-    esptool.write_flash(stub,[(0,fw)],flash_size="keep",compress=True,no_progress=True)
-    emit("STEP",90,"正在校验写入结果…")
-    esptool.verify_flash(stub,[(0,fw)],flash_size="keep")
-    if stub.read_flash(0,4096)!=fw[:4096]:
-        raise ValueError("引导区回读不一致，请保持供电后重试。")
+    emit("STEP",52,"正在核对备份与芯片内容…")
+    if not matches_flash(stub,0,data):
+        raise ValueError("备份与芯片不一致，未擦除设备。")
+    # Preferences live outside the binary. A normal write leaves them intact.
+    emit("STEP",55,"备份已核对，正在全片擦除旧固件和 Wi-Fi 设置…")
+    try:
+        esptool.erase_flash(stub)
+        if not matches_flash(stub,0,b'\xff'*SIZE):
+            raise ValueError("全片擦除校验失败，未写入新固件。请重新刷写。")
+        emit("STEP",65,"全片擦除已验证，正在写入固件，请勿拔出…")
+        esptool.write_flash(stub,[(0,fw)],flash_size="keep",compress=True,no_progress=True)
+        emit("STEP",90,"正在校验固件和剩余空间…")
+        esptool.verify_flash(stub,[(0,fw)],flash_size="keep")
+        if stub.read_flash(0,4096)!=fw[:4096]:
+            raise ValueError("引导区回读不一致，请重新刷写。")
+        if not matches_flash(stub,len(fw),b'\xff'*(SIZE-len(fw))):
+            raise ValueError("固件以外的空间未清空，请重新刷写。")
+    except ValueError:
+        raise
+    except Exception as exc:
+        raise ValueError("擦除或写入未完成，原备份已保留。请重新进入下载模式再刷。") from exc
     try:
         stub.hard_reset()
     except Exception:
