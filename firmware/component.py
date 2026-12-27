@@ -21,6 +21,11 @@ constexpr uint8_t INDEX_GZ[] PROGMEM = {
 '''+''.join(','.join(str(a) for a in blob[k:k+32])+',\n' for k in range(0,len(blob),32))+'};\n}\n')
     put(dst/'__init__.py',(src/'__init__.py').read_text(encoding='utf8'))
     hdr=(src/'captive_portal.h').read_text(encoding='utf8')
+    # ESPAsyncWebServer discards form bodies for trivial handlers. The SDK
+    # portal defaults to GET, but our credentials travel only in the POST body.
+    hdr=change(hdr,'  bool canHandle(','''  bool isRequestHandlerTrivial() const override { return false; }
+
+  bool canHandle(''')
     hdr=change(hdr,'return this->active_ && request->method() == HTTP_GET;', '''return this->active_ && (request->method() == HTTP_GET ||
         (request->method() == HTTP_POST && request->url() == ESPHOME_F("/wifisave")));''')
     put(dst/'captive_portal.h',hdr)
@@ -30,8 +35,11 @@ constexpr uint8_t INDEX_GZ[] PROGMEM = {
     cpp=cpp[:a]+'''  // Use only form-body parameters. Do not echo credentials to the serial log.
   auto *n = request->getParam("ssid", true);
   auto *p = request->getParam("psk", true);
-  if (request->method() != HTTP_POST || !request->hasHeader("X-Setup") || !n || !p ||
-      n->value().length() == 0 || n->value().length() > 32 || p->value().length() > 64 ||
+  if (request->method() != HTTP_POST || !request->hasHeader("X-Setup") || !n || !p) {
+    request->send(400, ESPHOME_F("text/plain"), ESPHOME_F("Invalid request"));
+    return;
+  }
+  if (n->value().length() == 0 || n->value().length() > 32 || p->value().length() > 64 ||
       (p->value().length() > 0 && p->value().length() < 8)) {
     request->send(400, ESPHOME_F("text/plain"), ESPHOME_F("Invalid settings"));
     return;

@@ -88,8 +88,8 @@ function draw(aps){
 }
 function request(url,body,ok,fail){
  var x=new XMLHttpRequest();x.open(body?'POST':'GET',url);x.timeout=9000;
- x.onload=function(){if(x.status===200)ok(x.responseText);else fail()};
- x.ontimeout=x.onerror=fail;
+ x.onload=function(){if(x.status===200)ok(x.responseText);else fail(x.status,x.responseText)};
+ x.ontimeout=x.onerror=x.onabort=function(){fail(0,'')};
  if(body){x.setRequestHeader('Content-Type','application/x-www-form-urlencoded');x.setRequestHeader('X-Setup','1')}
  x.send(body);
 }
@@ -110,9 +110,15 @@ $('join').onsubmit=function(e){
  busy=true;ready();msg('');mask(true);name.readOnly=pass.readOnly=true;
  $('hint').textContent='正在向传感器发送设置…';
  function finish(){busy=false;name.readOnly=pass.readOnly=false;$('hint').textContent='连接成功后，配网热点会自动关闭';ready()}
- function fail(){finish();msg('未收到确认。请检查手机是否仍连着传感器热点，再重试。')}
+ function fail(status,text){
+  finish();
+  if(status===400&&text==='Invalid settings')return msg('网络名称或密码格式不符合要求，请检查后再提交。');
+  if(status===400)return msg('设备未收到完整的配网信息。请用系统浏览器打开 http://192.168.4.1/ 重试。');
+  if(status)return msg('设备未接受设置（HTTP '+status+'）。请重新打开配网页。');
+  msg('连接中断，暂时无法确认。若热点已关闭，请切回家庭 Wi-Fi 查看设备；若仍在，请重连热点后再试。');
+ }
  request('/wifisave','ssid='+encodeURIComponent(n)+'&psk='+encodeURIComponent(p),function(t){
-  if(t!=='Saved. Connecting...')return fail();
+  if(t.trim()!=='Saved. Connecting...')return fail(200,t);
   pass.value='';finish();$('join').hidden=true;$('done').hidden=false;$('chosen').textContent=n;
  },fail);
 };

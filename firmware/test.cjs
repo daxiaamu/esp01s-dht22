@@ -12,6 +12,9 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict'),fs=
    if(u.pathname==='/config.json')return bad?r.fulfill({status:503,body:'offline'}):r.fulfill({json:{aps,name:'demo-3a6c'}});
    if(u.pathname==='/wifisave'){
     posted.push([req.method(),u.search,Object.fromEntries(new URLSearchParams(req.postData())),req.headers()['x-setup']]);
+    if(reject==='offline')return r.abort('connectionreset');
+    if(reject==='missing')return r.fulfill({status:400,body:'Invalid request'});
+    if(reject==='portal')return r.fulfill({status:200,body:'<html>Portal</html>'});
     return r.fulfill({status:reject?400:200,body:reject?'Invalid settings':'Saved. Connecting...'});
    }
    return r.fulfill({path:path.join(__dirname,process.env.PORTAL_HTML || 'local/portal.html'),contentType:'text/html; charset=utf-8'});
@@ -33,6 +36,11 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict'),fs=
  await p.click('#again');await p.getByText('Guest',{exact:true}).click();assert(await p.isHidden('#password'));await p.click('#connect');await visible('#done');assert.equal(posted.pop()[2].psk,'');
  aps=[];await open();await p.getByText(/暂未发现/).waitFor({timeout:3000});await p.click('#manual');await p.fill('#ssid','过长的无线网络名称测试超长版');await p.click('#connect');assert.match(await p.textContent('#error'),/32/);
  await p.fill('#ssid','  隐藏 & + "  ');reject=true;await p.click('#connect');await visible('#error');assert(await p.isEnabled('#connect'));assert.equal(posted.pop()[2].ssid,'  隐藏 & + "  ');
+ assert.match(await p.textContent('#error'),/格式/);
+ for (const [caseName,pattern] of [['missing',/完整的配网信息/],['portal',/HTTP 200/],['offline',/连接中断/]]){
+  reject=caseName;await p.click('#connect');await p.locator('#error').filter({hasText:pattern}).waitFor({timeout:3000});
+  assert(await p.isHidden('#done'));assert(await p.isEnabled('#connect'));assert.equal(posted.pop()[1],'');
+ }
  reject=false;await p.click('#connect');await visible('#done');bad=true;await open();await p.getByText(/读取失败/).waitFor({timeout:3000});assert(await p.isEnabled('#manual'));
  bad=false;aps=[{},{ssid:'<img src=bad>',lock:0,rssi:-39},{ssid:'12345678901234567890123456789012',lock:1,rssi:-43}];await open();await visible('#nets button');assert.equal(await p.locator('img').count(),0);
  for(let width of [320,360,375,412,768]){
