@@ -12,6 +12,7 @@ logger:
   level: INFO
 
 api:
+  batch_delay: 0ms
   encryption:
     key: !secret ha_key
   reboot_timeout: 0s
@@ -49,15 +50,18 @@ sensor:
   - platform: dht
     pin: GPIO2
     model: DHT22
-    update_interval: 15s
+    # DHT22 / AM2302 minimum sampling period. Report each valid reading.
+    update_interval: 2s
     temperature:
       id: room_temperature
       name: Temperature
+      force_update: true
       accuracy_decimals: 1
       filters:
         - timeout: 60s
     humidity:
       name: Humidity
+      force_update: true
       accuracy_decimals: 1
       # DHT publishes temperature then humidity for the same validated frame.
       # Use raw data so the timeout filter cannot generate timestamps.

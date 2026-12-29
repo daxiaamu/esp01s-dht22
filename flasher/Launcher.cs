@@ -54,7 +54,7 @@ class SensorFlash : Form {
         Controls.Add(b);return b;
     }
     SensorFlash(bool preview=false) {
-        Text="温湿度传感器 · 固件刷写 v1.0.3"; FormBorderStyle=FormBorderStyle.FixedSingle;
+        Text="温湿度传感器 · 固件刷写 v1.0.4"; FormBorderStyle=FormBorderStyle.FixedSingle;
         MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
         Font=new Font("Microsoft YaHei UI",10); BackColor=Color.FromArgb(244,248,247);
         ClientSize=new Size(494,501);

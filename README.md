@@ -4,7 +4,9 @@ ESP‑01S + DHT22 无线温湿度传感器。手机配网，局域网查看温�
 
 **[第一次使用，跟着图文指南走](docs/guide.md)** · [常见问题](docs/guide.md#step-7)
 
-**v1.0.3 修复了手机提交 Wi-Fi 设置后提示“未收到确认”的问题。** 使用旧版遇到此问题，请用新版完整刷写包重刷。工具先备份并校验，再擦除整片 Flash，清掉旧固件、Wi-Fi 设置和其他设备数据。手机直接连接免密热点 `DHT22-XXXX`，也可扫新版 `wifi.png`。选中家里的加密 Wi-Fi 后，再输入家庭 Wi-Fi 密码。局域网网页密码和 Home Assistant 加密密钥继续使用。
+**v1.0.4 将 DHT22 的采样间隔从 15 秒缩短到 2 秒。** 每次成功读取后立即向 Home Assistant 上报温湿度，即使读数相同也会上报。旧设备需要重刷固件并重新配网。
+
+工具先备份并校验，再擦除整片 Flash，清掉旧固件、Wi-Fi 设置和其他设备数据。手机直接连接免密热点 `DHT22-XXXX`，也可扫新版 `wifi.png`。选中家里的加密 Wi-Fi 后，再输入家庭 Wi-Fi 密码。局域网网页密码和 Home Assistant 加密密钥继续使用。
 
 已经刷好固件？直接看[连接设备热点](docs/guide.md#step-3)、[手机配网与查看读数](docs/guide.md#step-4)、[接入 Home Assistant](docs/guide.md#step-5) 或[外壳装配](docs/guide.md#step-6)。
 
@@ -33,7 +35,7 @@ ESP‑01S + DHT22 无线温湿度传感器。手机配网，局域网查看温�
 1. 下载 Release 中的 `esp01s-dht22-Windows-x64.zip` 并全部解压。适用于 Windows 10 / 11 x64，ESP8266EX、1 MB Flash 和 GPIO2 数据线。
 2. 断电后将 ESP‑01S 装入专用 USB 下载器并进入下载模式。双击 **温湿度传感器刷写工具.exe**，核对串口后点「备份并刷入」。仅在缺驱动时使用 CH340 / CH341 驱动按钮。
 3. 校验通过后点「打开设备资料」。断电将模块移回传感器底板再供电。手机连上设备热点，提示无互联网时保持连接。若没有配网弹窗，打开 [配网页](http://192.168.4.1/)，选择 2.4 GHz 家庭网络并保存。
-4. 如需 Home Assistant，在 ESPHome 集成中使用「连接说明.txt」里的主机名和密钥。固件每 15 秒采样，最后采集时间需要 Home Assistant 同步时钟。
+4. 如需 Home Assistant，在 ESPHome 集成中使用「连接说明.txt」里的主机名和密钥。与 Home Assistant 对时后，可通过 Last Sample 查看最近一次有效采样时间。
 
 <img src="docs/guide/ready.png" width="430" alt="Windows 刷写工具已选中下载器"> <img src="docs/wifi.png" width="212" alt="手机选择家庭无线网络">
 
